@@ -1,0 +1,14 @@
+[build]
+target = "riscv64gc-unknown-none-elf"
+
+[target.riscv64gc-unknown-none-elf]
+# QEMU running flags
+runner = "qemu-system-riscv64 -m 2G -machine virt -nographic -serial mon:stdio -kernel"
+
+# Linker script
+# Docs link: https://docs.rs/riscv-rt/latest/riscv_rt/
+rustflags = [
+    # memory.x must appear BEFORE link.x
+    "-C", "link-arg=-Tmemory.x",
+    "-C", "link-arg=-Tlink.x",
+]

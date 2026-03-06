@@ -1,0 +1,4 @@
+{
+    "rust-analyzer.cargo.allTargets": false,
+    "editor.rulers": [80, 120]
+}

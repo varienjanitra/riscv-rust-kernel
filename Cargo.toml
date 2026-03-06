@@ -1,0 +1,15 @@
+[package]
+name = "riscv-rust-kernel"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# This crate provides a small runtime, including a linker script and a trap handler.
+# Docs link: https://docs.rs/riscv-rt/latest/riscv_rt/
+riscv-rt = { version = "0.17.1", features = ["s-mode"] }
+# This crate enables interactions with the Supervisor Execution Environment (SEE) OpenSBI
+# Docs link: https://docs.rs/sbi/latest/sbi/
+sbi = "0.3.0"
+
+[[riscv-rust-kernel]]
+test = false
